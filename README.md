@@ -1,8 +1,14 @@
-# React + Vite
+# Divisa · Convertidor de monedas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page con convertidor de divisas, hecha con React 19 y Vite.
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Datos
+
+Las tasas vienen de la [API abierta de ExchangeRate-API](https://www.exchangerate-api.com/docs/free):
+no requiere API key, se actualiza una vez al día y exige mostrar la atribución del pie de página.
+La respuesta se guarda en `localStorage` hasta la siguiente actualización.
