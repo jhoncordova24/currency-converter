@@ -1,3 +1,5 @@
+import { reveal } from "../lib/reveal";
+
 const FEATURES = [
   {
     title: "Instantáneo",
@@ -30,13 +32,13 @@ const FAQS = [
 
 export const Features = () => (
   <section className="section">
-    <header className="section-head">
+    <header className="section-head" ref={reveal} data-reveal>
       <p className="eyebrow">Por qué usarlo</p>
       <h2>Simple por fuera, cuidado por dentro</h2>
     </header>
     <div className="features">
       {FEATURES.map(({ title, text }, i) => (
-        <article className="feature" key={title}>
+        <article className="feature" key={title} ref={reveal} data-reveal style={{ "--i": i }}>
           <span>0{i + 1}</span>
           <h3>{title}</h3>
           <p>{text}</p>
@@ -48,12 +50,12 @@ export const Features = () => (
 
 export const Faq = () => (
   <section className="section faq" id="preguntas">
-    <header className="section-head">
+    <header className="section-head" ref={reveal} data-reveal>
       <p className="eyebrow">Preguntas frecuentes</p>
       <h2>Antes de convertir</h2>
     </header>
-    {FAQS.map(({ q, a }) => (
-      <details key={q}>
+    {FAQS.map(({ q, a }, i) => (
+      <details key={q} ref={reveal} data-reveal style={{ "--i": i }}>
         <summary>{q}</summary>
         <p>{a}</p>
       </details>

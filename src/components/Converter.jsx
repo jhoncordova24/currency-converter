@@ -30,7 +30,7 @@ const Converter = ({ data, error, retry, from, to, setFrom, setTo }) => {
     if (!isValid) return <p className="result-hint">Ingresa un importe para convertir.</p>;
 
     return (
-      <>
+      <div className="result-content" key={`${from}-${to}`}>
         <p className="result-from">
           {formatAmount(value)} {from} equivalen a
         </p>
@@ -40,7 +40,7 @@ const Converter = ({ data, error, retry, from, to, setFrom, setTo }) => {
         <p className="result-rate">
           1 {from} = {formatRate(rate)} {to} · 1 {to} = {formatRate(1 / rate)} {from}
         </p>
-      </>
+      </div>
     );
   };
 
